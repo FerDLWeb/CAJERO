@@ -1,0 +1,309 @@
+/* Variables de color por defecto (modo oscuro) */
+:root {
+  --bg-main: #041423;
+  --bg-alt: #0a2f4d;
+  --panel-bg: rgba(7, 27, 46, 0.78);
+  --text-main: #f5f8ff;
+  --text-muted: #b8d1e6;
+  --accent: #19f1d0;
+  --accent-2: #ffb347;
+  --danger: #ff5f57;
+  --line: rgba(144, 204, 238, 0.28);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+/* Variables para modo claro */
+body.light-mode {
+  --bg-main: #eff7ff;
+  --bg-alt: #d3edff;
+  --panel-bg: rgba(255, 255, 255, 0.86);
+  --text-main: #143047;
+  --text-muted: #3d6077;
+  --accent: #008f7f;
+  --accent-2: #e18f00;
+  --danger: #d4423a;
+  --line: rgba(20, 74, 107, 0.22);
+  --shadow: 0 14px 35px rgba(39, 86, 130, 0.18);
+}
+
+/* Reset básico para consistencia */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base visual del documento */
+body {
+  min-height: 100vh;
+  font-family: "Rajdhani", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(25, 241, 208, 0.13), transparent 45%),
+    radial-gradient(circle at 90% 20%, rgba(255, 179, 71, 0.16), transparent 36%),
+    linear-gradient(135deg, var(--bg-main), var(--bg-alt));
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-x: hidden;
+}
+
+/* Orbes decorativas animadas en el fondo */
+.bg-orb {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: -1;
+  animation: pulse 8s ease-in-out infinite;
+}
+
+.orb-a {
+  top: -80px;
+  left: -70px;
+  background: #11c9b0;
+}
+
+.orb-b {
+  bottom: -110px;
+  right: -90px;
+  background: #fda944;
+  animation-delay: 1.6s;
+}
+
+/* Animación suave para dar profundidad */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Contenedor principal tipo "pantalla ATM" */
+.atm-shell {
+  width: min(980px, 100%);
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+/* Encabezado superior con separación visual */
+.atm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+/* Título principal llamativo */
+.atm-header h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: 1.6px;
+}
+
+.atm-header p {
+  color: var(--text-muted);
+}
+
+/* Paneles interiores reutilizables */
+.panel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.04), transparent);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  animation: reveal 0.45s ease;
+}
+
+/* Clase utilitaria para ocultar vistas */
+.hidden {
+  display: none;
+}
+
+/* Animación de aparición de paneles */
+@keyframes reveal {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hint {
+  color: var(--text-muted);
+  margin: 8px 0 14px;
+}
+
+/* Rejilla base de formularios */
+.form-grid {
+  display: grid;
+  gap: 10px;
+}
+
+/* Variante compacta para formularios de operaciones */
+.form-grid.compact {
+  max-width: 400px;
+}
+
+label {
+  font-weight: 600;
+}
+
+/* Entradas visualmente coherentes con el tema */
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid rgba(25, 241, 208, 0.5);
+  border-color: var(--accent);
+}
+
+/* Botón base */
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.87rem;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Botón principal */
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #061423;
+  font-weight: 800;
+}
+
+/* Botón secundario */
+.btn-secondary {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--line);
+}
+
+/* Botón de acción crítica */
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Caja de bienvenida y saldo */
+.welcome-box {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+#welcomeMessage {
+  font-family: "Orbitron", sans-serif;
+}
+
+#balanceText {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Grupo de acciones rápidas */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+/* Tarjetas de operaciones financieras */
+.operation-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.operation-card h3 {
+  font-family: "Orbitron", sans-serif;
+  margin-bottom: 10px;
+}
+
+/* Lista de movimientos recientes */
+.movements-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.movements-list li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Estilo personalizado para SweetAlert2 versión Nyan Cat */
+.swal2-popup.nyan-popup {
+  border-radius: 16px;
+  border: 2px solid var(--accent);
+  background:
+    linear-gradient(145deg, rgba(5, 18, 31, 0.96), rgba(10, 29, 49, 0.96));
+  color: #f2f6ff;
+}
+
+/* Botón de confirmación personalizado para SweetAlert2 */
+.swal2-confirm.nyan-confirm {
+  background: linear-gradient(120deg, #17c0eb, #feca57) !important;
+  color: #061423 !important;
+  font-weight: 800;
+}
+
+/* Botón de cancelación personalizado para SweetAlert2 */
+.swal2-cancel.nyan-cancel {
+  background: #ff6b6b !important;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 650px) {
+  .atm-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .atm-shell {
+    padding: 14px;
+    border-radius: 18px;
+  }
+}
